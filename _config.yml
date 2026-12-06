@@ -16,3 +16,5 @@ defaults:
       path: ""
     values:
       layout: default
+
+ga4_measurement_id: G-XQ19LFS757
