@@ -1,0 +1,13 @@
+{%- comment -%}
+  GA4 - charge uniquement si site.ga4_measurement_id est defini dans _config.yml.
+  Vide = aucune balise, aucun cookie, aucun trafic.
+{%- endcomment -%}
+{%- if site.ga4_measurement_id -%}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4_measurement_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.ga4_measurement_id }}', { anonymize_ip: true });
+</script>
+{%- endif -%}
